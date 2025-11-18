@@ -1,4 +1,4 @@
-# Test for gradient decent algorithm from scratch
+# Test for gradient descent algorithm from scratch
 import matplotlib.pyplot as plt
 from random import randint
 
