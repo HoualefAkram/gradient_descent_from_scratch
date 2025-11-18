@@ -1,5 +1,4 @@
 # Test for gradient decent algorithm from scratch
-from random import randint
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -64,7 +63,9 @@ class MLModel:
         mse = grad / n
         return mse
 
-    def train(self, iterations: int, learning_rate: float):
+    def train(self, iterations: int, learning_rate: float, plot: bool):
+        mse_values = []
+        mse_index = [i for i in range(iterations)]
         for i in range(iterations):
             w_slope = self.derivative_w()
             b_slope = self.derivative_b()
@@ -75,24 +76,25 @@ class MLModel:
             new_w = self.w + w_nudge
             new_b = self.b + b_nudge
 
-            # print(f"({i}) w: {new_w}, b: {new_b}")
-
             self.update(new_w=new_w, new_b=new_b)
+            mse_values.append(self.calculate_mse())
         print(f"Training completed, w: {self.w}, b: {self.b}")
+        if plot:
+            plt.plot(mse_index, mse_values)
 
 
-iterations = 10000
+iterations = 100
 learning_rate = 0.001
 
 data = Data.generate_linear()
-plt.scatter(data.x, data.y)
 
 
 model = MLModel(training_data=data)
 model.calculate_mse()
-model.train(iterations=iterations, learning_rate=learning_rate)
+plt.subplot(2, 1, 1)
+model.train(iterations=iterations, learning_rate=learning_rate, plot=True)
 model.calculate_mse()
-
-
+plt.subplot(2, 1, 2)
+plt.scatter(data.x, data.y)
 plt.plot(data.x, [model.w * x + model.b for x in data.x], "red")
 plt.show()
