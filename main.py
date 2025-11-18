@@ -40,7 +40,6 @@ class MLModel:
             label = self.training_data.y[i]
             squared_error += (label - model_estimation) ** 2
         mse = squared_error / n
-        print(f"MSE: {mse}")
         return mse
 
     def derivative_w(self):
@@ -63,7 +62,7 @@ class MLModel:
         mse = grad / n
         return mse
 
-    def train(self, iterations: int, learning_rate: float, plot: bool):
+    def train(self, iterations: int, learning_rate: float):
         mse_values = []
         mse_index = [i for i in range(iterations)]
         for i in range(iterations):
@@ -78,9 +77,9 @@ class MLModel:
 
             self.update(new_w=new_w, new_b=new_b)
             mse_values.append(self.calculate_mse())
+
         print(f"Training completed, w: {self.w}, b: {self.b}")
-        if plot:
-            plt.plot(mse_index, mse_values)
+        return mse_index, mse_values
 
 
 iterations = 100
@@ -90,11 +89,14 @@ data = Data.generate_linear()
 
 
 model = MLModel(training_data=data)
-model.calculate_mse()
+
 plt.subplot(2, 1, 1)
-model.train(iterations=iterations, learning_rate=learning_rate, plot=True)
-model.calculate_mse()
+i, mse = model.train(iterations=iterations, learning_rate=learning_rate)
+plt.plot(i, mse)
+
 plt.subplot(2, 1, 2)
 plt.scatter(data.x, data.y)
+
 plt.plot(data.x, [model.w * x + model.b for x in data.x], "red")
+
 plt.show()
