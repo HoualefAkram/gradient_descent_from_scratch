@@ -1,6 +1,6 @@
 # Test for gradient decent algorithm from scratch
 import matplotlib.pyplot as plt
-import numpy as np
+from random import randint
 
 
 class Data:
@@ -13,10 +13,9 @@ class Data:
 
     @staticmethod
     def generate_linear():
-        x = np.linspace(0, 10, 100)
-        noise = np.random.randn(100) * 3
-        y = 3 * x + 5 + noise
-        return Data(x=x, y=y)
+        x = [x / 10 for x in range(100)]
+        y = [3 * i + 5 + randint(-9, 9) for i in x]
+        return Data(x, y)
 
 
 class MLModel:
